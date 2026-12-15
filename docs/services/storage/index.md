@@ -14,16 +14,15 @@ PIC provides multiple storage systems optimized for different use cases, from pe
 ## Directory Structure
 
 ```
-/nfs/pic.es/
-├── user/
-│   └── [first-letter]/
-│       └── [username]/          # HOME directory
-└── [experiment]/
-    └── [project]/               # Project storage
+/nfs/pic.es/user/
+└── [first-letter]/
+    └── [username]/              # HOME directory
 
-/scratch/                         # High-speed temporary storage
+/data/[project]/
+├── common/                      # Shared project storage
+└── scratch/                     # High-performance temporary storage
 
-/cvmfs/                           # Read-only software repository
+/cvmfs/                          # Read-only software repository
 ```
 
 ## Storage Types
@@ -45,7 +44,7 @@ Best for:
 
 ### Project Storage
 
-**Path**: `/nfs/pic.es/[experiment]/[project]`
+**Path**: `/data/[project]/common`
 
 - Shared with team members
 - Quota varies by project
@@ -60,7 +59,7 @@ Best for:
 
 ### Scratch Storage
 
-**Path**: `/scratch`
+**Path**: `/data/[project]/scratch`
 
 - High-performance storage
 - No quota limits
@@ -150,7 +149,7 @@ quota -s
 du -sh directory/
 
 # Filesystem space
-df -h /nfs/pic.es/
+df -h
 ```
 
 ### Find Large Files

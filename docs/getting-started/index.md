@@ -40,7 +40,7 @@ Once logged in, you'll have access to:
 | `$HOME` | Your personal home directory (25GB quota) |
 | `/nfs/pic.es/user/[letter]/[username]` | Full path to home |
 | Project spaces | Experiment-specific storage |
-| `/scratch` | Temporary high-performance storage |
+| `/data/[project]/scratch` | Temporary high-performance storage |
 
 ### Step 3: Submit your first job
 

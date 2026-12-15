@@ -92,7 +92,7 @@ Possible causes:
 Conda environments on network storage can be slow. Store environments on SSD:
 ```bash
 # Use local storage for conda
-export CONDA_ENVS_PATH=/scratch/$USER/conda/envs
+export CONDA_ENVS_PATH=/data/[project]/scratch/$USER/conda/envs
 ```
 
 ### How do I install custom packages?
@@ -124,8 +124,8 @@ python -m ipykernel install --user --name=myenv
 4. Clean up temporary files
 
 ### Where should I store large datasets?
-- **Project storage**: For shared data (`/nfs/pic.es/[experiment]/[project]`)
-- **Scratch**: For temporary processing (`/scratch`)
+- **Project storage**: For shared data (`/data/[project]/common`)
+- **Scratch**: For temporary processing (`/data/[project]/scratch`)
 - **HOME**: Only for small files and configurations
 
 ### How do I check if a file is on tape?

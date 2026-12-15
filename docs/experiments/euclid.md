@@ -29,16 +29,18 @@ PIC is one of the Euclid Science Data Centres (SDC-ES), responsible for:
 
 Euclid data is stored at:
 ```
-/nfs/pic.es/euclid/
+/data/euclid/common/   # Shared data
+/data/euclid/scratch/  # Temporary processing
 ```
 
 Structure:
 ```
-/nfs/pic.es/euclid/
-├── data/           # Processed data products
-├── software/       # Euclid software
-├── users/          # User workspaces
-└── shared/         # Shared resources
+/data/euclid/
+├── common/
+│   ├── data/           # Processed data products
+│   ├── software/       # Euclid software
+│   └── shared/         # Shared resources
+└── scratch/            # Temporary processing
 ```
 
 ### Computing

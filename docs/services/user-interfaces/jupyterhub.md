@@ -113,7 +113,7 @@ python -m ipykernel install --user --name=myenv
 
 For team collaboration, store environments in project-specific paths:
 ```bash
-python -m venv /nfs/pic.es/[experiment]/[project]/shared_env
+python -m venv /data/[project]/common/shared_env
 ```
 
 ## JupyterLab Extensions
@@ -275,7 +275,7 @@ Use full paths for X509 proxies:
 
 **Solution**: Use SSD storage:
 ```bash
-export CONDA_ENVS_PATH=/scratch/$USER/conda/envs
+export CONDA_ENVS_PATH=/data/[project]/scratch/$USER/conda/envs
 ```
 
 ## Best Practices

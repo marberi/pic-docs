@@ -269,7 +269,7 @@ if torch.cuda.is_available():
 import os
 
 # List available project directories (example)
-project_path = '/nfs/pic.es/your_experiment/'
+project_path = '/data/yourproject/common/'
 
 if os.path.exists(project_path):
     print("Files in project directory:")

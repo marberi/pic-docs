@@ -151,13 +151,13 @@ rsync -avzP large_file username@ui.pic.es:~/
 
 ```bash
 # From HOME to project
-cp -r ~/data /nfs/pic.es/myexperiment/project/
+cp -r ~/data /data/myproject/common/
 
 # To scratch
-cp large_file.dat /scratch/$USER/
+cp large_file.dat /data/myproject/scratch/$USER/
 
 # Back from scratch
-cp /scratch/$USER/results.dat ~/results/
+cp /data/myproject/scratch/$USER/results.dat ~/results/
 ```
 
 ### Best Practices

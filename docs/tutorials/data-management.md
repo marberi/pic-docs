@@ -26,8 +26,8 @@ By the end of this tutorial, you will be able to:
 | Storage | Path | Purpose | Quota |
 |---------|------|---------|-------|
 | HOME | `$HOME` | Personal files | 25 GB |
-| Project | `/nfs/pic.es/[exp]/` | Shared data | Varies |
-| Scratch | `/scratch` | Temp processing | No limit |
+| Project | `/data/[project]/common` | Shared data | Varies |
+| Scratch | `/data/[project]/scratch` | Temp processing | No limit |
 
 ### Connect and Explore
 
@@ -139,7 +139,7 @@ find ~ -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null
 
 ```bash
 # Navigate to project storage
-cd /nfs/pic.es/your_experiment/your_project
+cd /data/yourproject/common
 
 # Check available space
 df -h .
@@ -149,7 +149,7 @@ df -h .
 
 ```bash
 # Create user directory in shared space
-PROJECT_DIR=/nfs/pic.es/your_experiment/shared
+PROJECT_DIR=/data/yourproject/common
 mkdir -p $PROJECT_DIR/$USER
 
 # Create readme
@@ -162,7 +162,7 @@ echo "Created: $(date)" >> $PROJECT_DIR/$USER/README
 ```bash
 # Instead of copying, create symlinks
 cd ~/projects/my_analysis
-ln -s /nfs/pic.es/experiment/shared_data ./data
+ln -s /data/yourproject/common/shared_data ./data
 
 # Verify
 ls -la data/
@@ -186,20 +186,20 @@ NOT for:
 
 ```bash
 # Create working directory
-mkdir -p /scratch/$USER/job_123
-cd /scratch/$USER/job_123
+mkdir -p /data/[project]/scratch/$USER/job_123
+cd /data/[project]/scratch/$USER/job_123
 
 # Copy input data
-cp /nfs/pic.es/experiment/input.dat ./
+cp /data/yourproject/common/input.dat ./
 
 # Run processing
 # ... your commands ...
 
 # Copy results back
-cp results.dat /nfs/pic.es/experiment/results/
+cp results.dat /data/yourproject/common/results/
 
 # Clean up
-rm -rf /scratch/$USER/job_123
+rm -rf /data/[project]/scratch/$USER/job_123
 ```
 
 ### HTCondor with Scratch
@@ -207,7 +207,7 @@ rm -rf /scratch/$USER/job_123
 ```bash
 # In job script
 #!/bin/bash
-WORK=/scratch/$USER/$_CONDOR_JOB_ID
+WORK=/data/[project]/scratch/$USER/$_CONDOR_JOB_ID
 mkdir -p $WORK
 cd $WORK
 

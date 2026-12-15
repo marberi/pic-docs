@@ -25,7 +25,7 @@ Typical contents:
 
 ### Project Storage
 
-**Path**: `/nfs/pic.es/[experiment]/[project]`
+**Path**: `/data/[project]/common`
 
 | Property | Value |
 |----------|-------|
@@ -38,7 +38,7 @@ Access is managed per experiment/project.
 
 ## Scratch Storage
 
-**Path**: `/scratch`
+**Path**: `/data/[project]/scratch`
 
 | Property | Value |
 |----------|-------|
@@ -54,13 +54,13 @@ Access is managed per experiment/project.
 
 ```bash
 # Create a working directory
-mkdir -p /scratch/$USER/job_123
+mkdir -p /data/myproject/scratch/$USER/job_123
 
 # Work there
-cd /scratch/$USER/job_123
+cd /data/myproject/scratch/$USER/job_123
 
 # Copy results when done
-cp results.dat /nfs/pic.es/myexperiment/results/
+cp results.dat /data/myproject/common/results/
 ```
 
 ## CVMFS

@@ -44,8 +44,8 @@ See [HTCondor documentation](services/distributed-computing/htcondor.md) for GPU
 | Path | Purpose | Quota |
 |------|---------|-------|
 | `$HOME` | Personal files, configs | 25 GB |
-| `/nfs/pic.es/[experiment]/` | Project data | Varies |
-| `/scratch` | Temporary processing | No limit |
+| `/data/[project]/common` | Shared project data | Varies |
+| `/data/[project]/scratch` | Temporary processing | No limit |
 
 Check your usage:
 

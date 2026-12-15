@@ -35,7 +35,8 @@ To join an experiment at PIC:
 
 Experiment data is typically stored at:
 ```
-/nfs/pic.es/[experiment_name]/
+/data/[experiment]/common/   # Shared data
+/data/[experiment]/scratch/  # Temporary processing
 ```
 
 ### HTCondor Accounting

@@ -36,8 +36,8 @@ The login machines (`ui.pic.es`) are your gateway to all PIC services.
 | Variable | Path | Purpose |
 |----------|------|---------|
 | `$HOME` | `/nfs/pic.es/user/[l]/[user]` | Personal files, configs |
-| Project | `/nfs/pic.es/[exp]/[proj]` | Shared project data |
-| Scratch | `/scratch` | Temporary high-speed storage |
+| Project | `/data/[project]/common` | Shared project data |
+| Scratch | `/data/[project]/scratch` | Temporary high-speed storage |
 | CVMFS | `/cvmfs` | Read-only software repository |
 
 ## Running Your First Job

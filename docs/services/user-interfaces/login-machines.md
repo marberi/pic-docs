@@ -64,8 +64,8 @@ Once connected, you have access to:
 |------|---------|
 | `$HOME` | Personal directory (25GB quota) |
 | `/nfs/pic.es/user/[letter]/[user]` | Full HOME path |
-| `/nfs/pic.es/[experiment]/` | Project storage |
-| `/scratch` | High-performance temporary storage |
+| `/data/[project]/common` | Project storage |
+| `/data/[project]/scratch` | High-performance temporary storage |
 | `/cvmfs` | Read-only software repository |
 
 ### Computing Resources

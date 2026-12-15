@@ -18,16 +18,18 @@ ICFO research areas include:
 
 ICFO data is stored at:
 ```
-/nfs/pic.es/icfo/
+/data/icfo/common/   # Shared data
+/data/icfo/scratch/  # Temporary processing
 ```
 
 Structure:
 ```
-/nfs/pic.es/icfo/
-├── data/           # Research data
-├── simulations/    # Simulation results
-├── software/       # Specialized tools
-└── users/          # User workspaces
+/data/icfo/
+├── common/
+│   ├── data/           # Research data
+│   ├── simulations/    # Simulation results
+│   └── software/       # Specialized tools
+└── scratch/            # Temporary processing
 ```
 
 ### Computing
@@ -57,13 +59,13 @@ request_gpus = 1
 
 ICFO-specific software may be available in:
 
-- `/nfs/pic.es/icfo/software/`
+- `/data/icfo/common/software/`
 - Conda environments
 - Container images
 
 ```bash
 # Example: Load ICFO environment
-source /nfs/pic.es/icfo/software/setup.sh
+source /data/icfo/common/software/setup.sh
 ```
 
 ### JupyterHub
@@ -100,7 +102,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Load simulation data
-data = np.load('/nfs/pic.es/icfo/simulations/results.npz')
+data = np.load('/data/icfo/common/simulations/results.npz')
 
 # Analysis
 ...
