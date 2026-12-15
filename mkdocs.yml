@@ -73,33 +73,29 @@ copyright: Copyright &copy; 2024-2026 PIC - Port d'Informació Científica
 nav:
   - Home: index.md
   - Getting Started:
-    - Introduction: getting-started/index.md
+    - getting-started/index.md
     - Account Setup: getting-started/account-setup.md
     - First Steps: getting-started/first-steps.md
     - FAQ: getting-started/faq.md
-  - Services:
-    - User Interfaces:
-      - Overview: services/user-interfaces/index.md
-      - Login Machines: services/user-interfaces/login-machines.md
-      - JupyterHub: services/user-interfaces/jupyterhub.md
-    - Distributed Computing:
-      - Overview: services/distributed-computing/index.md
-      - HTCondor: services/distributed-computing/htcondor.md
-      - Dask: services/distributed-computing/dask.md
-      - Spark: services/distributed-computing/spark.md
-    - Storage:
-      - Overview: services/storage/index.md
-      - File Systems: services/storage/filesystems.md
-      - Data Transfer: services/storage/data-transfer.md
-    - Other Services:
-      - GitLab: services/other/gitlab.md
-      - CosmoHub: services/other/cosmohub.md
+  - Computing:
+    - HTCondor: services/distributed-computing/htcondor.md
+    - JupyterHub: services/user-interfaces/jupyterhub.md
+    - Dask: services/distributed-computing/dask.md
+    - Spark: services/distributed-computing/spark.md
+    - Login Machines: services/user-interfaces/login-machines.md
+  - Storage:
+    - services/storage/index.md
+    - File Systems: services/storage/filesystems.md
+    - Data Transfer: services/storage/data-transfer.md
+  - Tools:
+    - GitLab: services/other/gitlab.md
+    - CosmoHub: services/other/cosmohub.md
   - Tutorials:
-    - Overview: tutorials/index.md
-    - Your First HTCondor Job: tutorials/first-htcondor-job.md
-    - Working with JupyterHub: tutorials/jupyterhub-basics.md
+    - tutorials/index.md
+    - First HTCondor Job: tutorials/first-htcondor-job.md
+    - JupyterHub Basics: tutorials/jupyterhub-basics.md
     - Managing Data: tutorials/data-management.md
   - Experiments:
-    - Overview: experiments/index.md
+    - experiments/index.md
     - Euclid: experiments/euclid.md
     - ICFO: experiments/icfo.md
