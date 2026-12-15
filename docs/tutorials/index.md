@@ -8,8 +8,9 @@ Hands-on tutorials to help you get the most out of PIC computing resources.
 |----------|-------------|
 | **[Your First HTCondor Job](first-htcondor-job.md)** | Learn to submit and manage batch jobs on PIC's computing cluster |
 | **[Working with JupyterHub](jupyterhub-basics.md)** | Set up environments, use extensions, and work efficiently in JupyterHub |
-| **[Parallel Computing with Dask](dask-tutorial.md)** | Scale your Python data processing with Dask |
 | **[Managing Data](data-management.md)** | Best practices for data storage and transfer at PIC |
+
+For Dask tutorials, see the [Dask documentation](../services/distributed-computing/dask.md) and [PIC GitLab examples](https://gitlab.pic.es/services/code-samples/-/tree/main/computing/dask).
 
 ## Tutorial Format
 

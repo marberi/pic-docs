@@ -98,7 +98,6 @@ nav:
     - Overview: tutorials/index.md
     - Your First HTCondor Job: tutorials/first-htcondor-job.md
     - Working with JupyterHub: tutorials/jupyterhub-basics.md
-    - Parallel Computing with Dask: tutorials/dask-tutorial.md
     - Managing Data: tutorials/data-management.md
   - Experiments:
     - Overview: experiments/index.md
