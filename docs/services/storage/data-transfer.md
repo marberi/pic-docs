@@ -7,9 +7,7 @@ Methods for transferring data to and from PIC computing infrastructure.
 | Method | Best For | Speed |
 |--------|----------|-------|
 | SCP/SFTP | Small files | Moderate |
-| rsync | Synchronization | Moderate |
-| GridFTP | Large files | Fast |
-| BBCP | Very large files | Very fast |
+| rsync | Synchronization, large files | Moderate |
 | Web (CosmoHub) | Cosmological data | Via browser |
 
 ## SCP/SFTP
@@ -107,25 +105,6 @@ rsync -avz --delete local/ username@ui.pic.es:~/remote/
 **Exclude files:**
 ```bash
 rsync -avz --exclude='*.tmp' --exclude='.git/' local/ remote/
-```
-
-## GridFTP
-
-For large-scale data transfers, GridFTP provides high-performance parallel transfers.
-
-### Prerequisites
-
-- Valid X509 certificate
-- GridFTP client installed
-
-### Basic Usage
-
-```bash
-# Generate proxy
-grid-proxy-init
-
-# Transfer
-globus-url-copy file:///local/path gsiftp://gridftp.pic.es/remote/path
 ```
 
 ## Large File Considerations
