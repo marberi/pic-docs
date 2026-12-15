@@ -2,44 +2,6 @@
 
 **PIC (Port d'Informació Científica)** is a scientific computing infrastructure providing resources for data-intensive research. This documentation covers all aspects of using PIC's computing services.
 
-## Quick Links
-
-<div class="grid cards" markdown>
-
--   :material-login: **Getting Started**
-
-    ---
-
-    New to PIC? Start here to set up your account and learn the basics.
-
-    [:octicons-arrow-right-24: Get started](getting-started/index.md)
-
--   :material-console: **User Interfaces**
-
-    ---
-
-    Access PIC through login machines or JupyterHub.
-
-    [:octicons-arrow-right-24: Access options](services/user-interfaces/index.md)
-
--   :material-server: **HTCondor**
-
-    ---
-
-    Submit and manage batch jobs on our computing cluster.
-
-    [:octicons-arrow-right-24: Learn HTCondor](services/distributed-computing/htcondor.md)
-
--   :material-database: **Storage**
-
-    ---
-
-    Manage your data across different storage systems.
-
-    [:octicons-arrow-right-24: Storage options](services/storage/index.md)
-
-</div>
-
 ## Available Services
 
 ### User Interfaces
