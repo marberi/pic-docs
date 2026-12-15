@@ -1,4 +1,6 @@
-PIC is a scientific computing infrastructure providing resources for data-intensive research.
+PIC (Port d'Informació Científica) is a research computing facility in Barcelona supporting scientific groups that require substantial resources for storing and analyzing large datasets. We serve communities in particle physics (ATLAS, CMS, LHCb), astronomy, and cosmology (Euclid, CTA, MAGIC, DES).
+
+**Infrastructure**: ~10,000 computing slots | 15 PB disk storage | 41 PB tape archive
 
 ## Connect
 
