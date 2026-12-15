@@ -28,8 +28,8 @@
     color: rgba(30, 115, 190, 0.7);
 }
 
-/* Wider content area */
+/* Wider content area - 90% of screen */
 .md-grid {
-    max-width: 1400px;
+    max-width: 90%;
 }
 
