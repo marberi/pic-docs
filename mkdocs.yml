@@ -65,6 +65,9 @@ extra:
       link: https://gitlab.pic.es
   generator: false
 
+extra_css:
+  - assets/extra.css
+
 copyright: Copyright &copy; 2024-2026 PIC - Port d'Informació Científica
 
 nav:
