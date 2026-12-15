@@ -1,5 +1,3 @@
-# Port d'Informació Científica
-
 PIC is a scientific computing infrastructure providing resources for data-intensive research.
 
 ## Quick Access
