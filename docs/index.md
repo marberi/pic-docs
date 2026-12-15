@@ -77,8 +77,6 @@ See [File Systems](services/storage/filesystems.md) and [Data Transfer](services
 
 ## Support
 
-**General support**: [contact@pic.es](mailto:contact@pic.es) | +34 93 581 41 09
-
-**Experiment-specific contacts**: [pic.es/help](https://www.pic.es/help/)
+For assistance, see [pic.es/help](https://www.pic.es/help/).
 
 See also: [FAQ](getting-started/faq.md)

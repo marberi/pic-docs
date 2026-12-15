@@ -178,7 +178,4 @@ If your question isn't answered here:
 
 1. Check the relevant service documentation
 2. Search this documentation site
-3. Contact PIC support:
-    - **Email**: contact@pic.es
-    - **Phone**: +34 93 581 41 09
-    - **Experiment-specific contacts**: [pic.es/help](https://www.pic.es/help/)
+3. Contact PIC support: [pic.es/help](https://www.pic.es/help/)
