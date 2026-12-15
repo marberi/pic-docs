@@ -2,6 +2,20 @@
 
 JupyterHub at **jupyter.pic.es** provides web-based access to Jupyter notebooks with CPU and GPU resources.
 
+```mermaid
+flowchart LR
+    A[Browser] -->|HTTPS| B[JupyterHub]
+    B -->|spawns| C[HTCondor]
+    C -->|allocates| D[Worker Node]
+    D <-->|access| E[(Storage)]
+
+    style A fill:#1e73be,color:#fff
+    style B fill:#F37626,color:#fff
+    style C fill:#4CAF50,color:#fff
+    style D fill:#FF9800,color:#fff
+    style E fill:#9C27B0,color:#fff
+```
+
 ## Quick Start
 
 1. Navigate to [jupyter.pic.es](https://jupyter.pic.es)

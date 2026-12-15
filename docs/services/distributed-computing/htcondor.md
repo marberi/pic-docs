@@ -8,6 +8,19 @@ HTCondor operates on a fair-share principle, ensuring groups receive resources p
 
 ### How It Works
 
+```mermaid
+flowchart LR
+    A[User] -->|condor_submit| B[Scheduler]
+    B -->|queue| C[Central Manager]
+    C -->|match| D[Worker Nodes]
+    D -->|results| A
+
+    style A fill:#1e73be,color:#fff
+    style B fill:#2196F3,color:#fff
+    style C fill:#4CAF50,color:#fff
+    style D fill:#FF9800,color:#fff
+```
+
 1. Users submit jobs from User Interfaces
 2. Jobs are queued in the scheduler (schedd)
 3. Central Manager matches jobs to Worker Nodes

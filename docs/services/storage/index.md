@@ -2,6 +2,40 @@
 
 PIC provides multiple storage systems optimized for different use cases, from personal home directories to large-scale tape archives.
 
+```mermaid
+flowchart TB
+    subgraph User Access
+        UI[Login Nodes]
+        JH[JupyterHub]
+        WN[Worker Nodes]
+    end
+
+    subgraph Storage Systems
+        HOME[HOME\n25 GB]
+        COMMON[Project Common\n5 TB]
+        SCRATCH[Project Scratch\n5 TB]
+        DCACHE[dCache\n100s TB]
+        TAPE[Tape Archive\n41 PB]
+    end
+
+    UI --> HOME
+    UI --> COMMON
+    UI --> SCRATCH
+    JH --> HOME
+    JH --> COMMON
+    JH --> SCRATCH
+    WN --> COMMON
+    WN --> SCRATCH
+    WN --> DCACHE
+    DCACHE <--> TAPE
+
+    style HOME fill:#4CAF50,color:#fff
+    style COMMON fill:#2196F3,color:#fff
+    style SCRATCH fill:#FF9800,color:#fff
+    style DCACHE fill:#9C27B0,color:#fff
+    style TAPE fill:#607D8B,color:#fff
+```
+
 ## Storage Systems Overview
 
 | Storage | Purpose | Default Quota | Backup |

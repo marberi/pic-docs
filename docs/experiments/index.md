@@ -2,6 +2,8 @@
 
 PIC supports multiple scientific experiments and collaborations. This section provides experiment-specific information and resources.
 
+<!-- Experiment logos can be added here -->
+
 ## Supported Experiments
 
 | Experiment | Field | Description |
