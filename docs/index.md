@@ -27,7 +27,9 @@ If you encounter issues or have questions:
 
 1. Check the [FAQ](getting-started/faq.md)
 2. Review the relevant service documentation
-3. Contact PIC support
+3. Contact PIC support: **contact@pic.es** or +34 93 581 41 09
+
+For experiment-specific support, see the [contact list](https://www.pic.es/help/).
 
 ## Recent Updates
 
