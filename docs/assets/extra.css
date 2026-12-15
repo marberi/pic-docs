@@ -28,3 +28,8 @@
     color: rgba(30, 115, 190, 0.7);
 }
 
+/* Wider content area */
+.md-grid {
+    max-width: 1400px;
+}
+
