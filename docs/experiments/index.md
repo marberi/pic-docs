@@ -4,33 +4,10 @@ PIC supports multiple scientific experiments and collaborations. This section pr
 
 ## Supported Experiments
 
-### Cosmology & Astrophysics
-
-<div class="grid cards" markdown>
-
--   :material-telescope: **Euclid**
-
-    ---
-
-    ESA space mission to map the dark Universe.
-
-    [:octicons-arrow-right-24: Euclid at PIC](euclid.md)
-
-</div>
-
-### Physics & Optics
-
-<div class="grid cards" markdown>
-
--   :material-lightbulb: **ICFO**
-
-    ---
-
-    Institute of Photonic Sciences collaboration.
-
-    [:octicons-arrow-right-24: ICFO at PIC](icfo.md)
-
-</div>
+| Experiment | Field | Description |
+|------------|-------|-------------|
+| **[Euclid](euclid.md)** | Cosmology & Astrophysics | ESA space mission to map the dark Universe |
+| **[ICFO](icfo.md)** | Physics & Optics | Institute of Photonic Sciences collaboration |
 
 ## Experiment Resources
 

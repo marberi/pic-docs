@@ -4,41 +4,12 @@ Hands-on tutorials to help you get the most out of PIC computing resources.
 
 ## Available Tutorials
 
-<div class="grid cards" markdown>
-
--   :material-server: **Your First HTCondor Job**
-
-    ---
-
-    Learn to submit and manage batch jobs on PIC's computing cluster.
-
-    [:octicons-arrow-right-24: Start tutorial](first-htcondor-job.md)
-
--   :material-notebook: **Working with JupyterHub**
-
-    ---
-
-    Set up environments, use extensions, and work efficiently in JupyterHub.
-
-    [:octicons-arrow-right-24: Start tutorial](jupyterhub-basics.md)
-
--   :material-chart-box: **Parallel Computing with Dask**
-
-    ---
-
-    Scale your Python data processing with Dask.
-
-    [:octicons-arrow-right-24: Start tutorial](dask-tutorial.md)
-
--   :material-database: **Managing Data**
-
-    ---
-
-    Best practices for data storage and transfer at PIC.
-
-    [:octicons-arrow-right-24: Start tutorial](data-management.md)
-
-</div>
+| Tutorial | Description |
+|----------|-------------|
+| **[Your First HTCondor Job](first-htcondor-job.md)** | Learn to submit and manage batch jobs on PIC's computing cluster |
+| **[Working with JupyterHub](jupyterhub-basics.md)** | Set up environments, use extensions, and work efficiently in JupyterHub |
+| **[Parallel Computing with Dask](dask-tutorial.md)** | Scale your Python data processing with Dask |
+| **[Managing Data](data-management.md)** | Best practices for data storage and transfer at PIC |
 
 ## Tutorial Format
 
