@@ -4,12 +4,13 @@ PIC provides multiple storage systems optimized for different use cases, from pe
 
 ## Storage Systems Overview
 
-| Storage | Purpose | Quota | Performance |
-|---------|---------|-------|-------------|
-| HOME | Personal files, configs | 25 GB | Standard |
-| Project | Shared experiment data | Varies | Standard |
-| Scratch | Temporary processing | No quota | High |
-| Tape | Long-term archive | Varies | Slow access |
+| Storage | Purpose | Default Quota | Backup |
+|---------|---------|---------------|--------|
+| HOME | Personal files, configs | 25 GB | Yes (2 copies + 8-day snapshots) |
+| Project Common | Shared experiment data | 5 TB | Yes (2 copies + 15-day snapshots) |
+| Project Scratch | Temporary processing | 5 TB | No |
+| External Data (dCache) | Large-scale I/O | Case-by-case | Configurable |
+| Tape Archive | Long-term storage | Per-project | Multiple copies available |
 
 ## Directory Structure
 
@@ -31,25 +32,27 @@ PIC provides multiple storage systems optimized for different use cases, from pe
 
 **Path**: `$HOME` or `/nfs/pic.es/user/[letter]/[username]`
 
-- Personal files and configurations
-- 25 GB default quota
-- Backed up
-- Persistent
+| Property | Value |
+|----------|-------|
+| Default quota | 25 GB (negotiable) |
+| Backup | 2 copies + 8-day snapshot history |
+| Retention after account closure | 12 months |
 
 Best for:
-- Configuration files
+- Source code and configuration files
 - Small scripts
 - Personal notebooks
 - SSH keys
 
-### Project Storage
+### Project Storage (Common)
 
 **Path**: `/data/[project]/common`
 
-- Shared with team members
-- Quota varies by project
-- Persistent
-- May be backed up
+| Property | Value |
+|----------|-------|
+| Default quota | 5 TB (negotiable) |
+| Backup | 2 copies + 15-day snapshot history |
+| Retention after group closure | 30 days |
 
 Best for:
 - Shared datasets
@@ -57,14 +60,15 @@ Best for:
 - Collaborative work
 - Experiment data
 
-### Scratch Storage
+### Project Scratch
 
 **Path**: `/data/[project]/scratch`
 
-- High-performance storage
-- No quota limits
-- **Not persistent** - files may be purged
-- Not backed up
+| Property | Value |
+|----------|-------|
+| Default quota | 5 TB |
+| Backup | Single copy, **no backup protection** |
+| Retention after group closure | 30 days |
 
 Best for:
 - Temporary processing
@@ -72,16 +76,44 @@ Best for:
 - Large temporary files
 - Performance-critical I/O
 
-!!! warning "Scratch is Temporary"
-    Data on scratch is not guaranteed to persist. Always copy important results to permanent storage.
+!!! warning "Scratch Has No Backup"
+    Data on scratch is stored as a single copy with no backup protection. Always copy important results to common storage.
 
-### Tape Storage
+### External Data (dCache)
 
-Large datasets can be stored on tape for long-term archival.
+For large-volume data requiring remote access.
 
-- Very large capacity
-- Slow access (requires staging)
-- Best for infrequently accessed data
+| Property | Value |
+|----------|-------|
+| Scale | 100s to 1000s of TB (case-by-case) |
+| Architecture | Write-once-read-many (WORM) |
+| Protocols | HTTP/WebDAV, XRootD |
+| Backup | Single copy default; replication configurable |
+| Retention after group closure | 30 days |
+
+Best for:
+- Large input/output datasets
+- Data requiring remote access
+- Experiment data distribution
+
+### Tape Archive
+
+For long-term storage of infrequently accessed data.
+
+| Property | Value |
+|----------|-------|
+| Access frequency | Data accessed ≤1x annually |
+| Recommended file size | 10 GB+ per file |
+| Location | On-site only |
+| Backup | Multiple copies available upon request |
+
+Best for:
+- Archival data
+- Raw data preservation
+- Infrequently accessed large datasets
+
+!!! tip "Optimize for Tape"
+    Tape storage works best with large files (10 GB+). Consider bundling small files into archives before storing on tape.
 
 See [File Systems](filesystems.md) for tape access details.
 
@@ -95,11 +127,12 @@ quota -s
 
 ### Default Quotas
 
-| Storage | Default |
-|---------|---------|
-| HOME | 25 GB |
-| Project | Varies |
-| Scratch | Unlimited |
+| Storage | Default | Negotiable |
+|---------|---------|------------|
+| HOME | 25 GB | Yes |
+| Project Common | 5 TB | Yes |
+| Project Scratch | 5 TB | Yes |
+| Software Area | 50 GB | Yes |
 
 ### When You Exceed Quota
 
@@ -117,6 +150,18 @@ Solutions:
 3. Clean up temporary files
 4. Request quota increase if needed
 
+## User Responsibilities
+
+Users are responsible for:
+
+- **Determining backup needs** - Assess which data requires protection
+- **Access control** - Configure appropriate permissions for shared data
+- **Version control** - Maintain versioning for important files
+- **Data extraction** - Extract data within retention windows before account/group closure
+
+!!! warning "Retention Deadlines"
+    After account closure, HOME data is retained for 12 months. After group closure, project data is retained for only 30 days. Extract important data before these deadlines.
+
 ## Best Practices
 
 ### Where to Store What
@@ -125,17 +170,18 @@ Solutions:
 |-----------|---------------------|
 | Config files | HOME |
 | Personal scripts | HOME |
-| Shared data | Project storage |
+| Shared data | Project Common |
 | Processing temp files | Scratch |
-| Large datasets | Project storage |
-| Archives | Tape |
+| Large datasets | Project Common or dCache |
+| Archives (infrequent access) | Tape |
 
 ### Avoid Common Issues
 
 1. **Don't fill HOME** - Keep large data in project storage
-2. **Don't rely on scratch** - It's temporary
-3. **Monitor quotas** - Check regularly
+2. **Don't rely on scratch** - No backup protection
+3. **Monitor quotas** - Check regularly with `quota -s`
 4. **Clean up** - Remove unneeded files
+5. **Use large files for tape** - Bundle small files into 10 GB+ archives
 
 ## Quick Reference
 
@@ -166,3 +212,4 @@ find ~ -size +1G -type f
 
 - [File Systems](filesystems.md) - Detailed file system information
 - [Data Transfer](data-transfer.md) - Moving data to/from PIC
+- [Data Management Policy](https://www.pic.es/policies/data-management-policy/) - Official PIC data policy

@@ -12,10 +12,10 @@ Detailed information about PIC's file systems and storage options.
 
 | Property | Value |
 |----------|-------|
-| Default quota | 25 GB |
-| Backup | Yes |
+| Default quota | 25 GB (negotiable) |
+| Backup | 2 copies + 8-day snapshot history |
 | Performance | Standard |
-| Persistence | Permanent |
+| Retention after closure | 12 months |
 
 Typical contents:
 - `.bashrc`, `.profile` configuration
@@ -23,16 +23,28 @@ Typical contents:
 - Personal scripts
 - Small notebooks
 
-### Project Storage
+### Software Area
+
+**Path**: Project-specific
+
+| Property | Value |
+|----------|-------|
+| Default quota | 50 GB (negotiable) |
+| Backup | 2 copies + 8-day snapshot history |
+| Performance | High IOPS (optimized for small files) |
+
+For shared software installations within a project.
+
+### Project Storage (Common)
 
 **Path**: `/data/[project]/common`
 
 | Property | Value |
 |----------|-------|
-| Quota | Varies by project |
-| Backup | Varies |
+| Default quota | 5 TB (negotiable) |
+| Backup | 2 copies + 15-day snapshot history |
 | Performance | Standard |
-| Persistence | Permanent |
+| Retention after closure | 30 days |
 
 Access is managed per experiment/project.
 
@@ -42,13 +54,13 @@ Access is managed per experiment/project.
 
 | Property | Value |
 |----------|-------|
-| Quota | No limit |
-| Backup | No |
+| Default quota | 5 TB |
+| Backup | Single copy, **no backup** |
 | Performance | High (SSD) |
-| Persistence | Temporary |
+| Retention after closure | 30 days |
 
-!!! danger "Data May Be Purged"
-    Scratch storage is for temporary use only. Files may be deleted without warning. Always copy important results to permanent storage.
+!!! danger "No Backup Protection"
+    Scratch storage has no backup protection. Data is stored as a single copy only. Always copy important results to common storage.
 
 ### Recommended Use
 
@@ -80,17 +92,32 @@ Common repositories:
 - `/cvmfs/atlas.cern.ch/` - ATLAS software
 - `/cvmfs/cms.cern.ch/` - CMS software
 
-## Tape Storage (dCache)
+## External Data (dCache)
 
-Large-scale archival storage backed by tape.
-
-### Characteristics
+Large-volume storage for data requiring remote access.
 
 | Property | Value |
 |----------|-------|
-| Capacity | Very large |
+| Scale | 100s to 1000s of TB (case-by-case) |
+| Architecture | Write-once-read-many (WORM) |
+| Protocols | HTTP/WebDAV, XRootD |
+| Backup | Single copy default; replication configurable |
+| Retention after closure | 30 days |
+
+## Tape Storage
+
+Long-term archival storage for infrequently accessed data.
+
+| Property | Value |
+|----------|-------|
+| Access frequency | Data accessed ≤1x annually |
+| Recommended file size | 10 GB+ per file |
+| Location | On-site only |
 | Access time | Minutes to hours |
-| Best for | Archival data |
+| Backup | Multiple copies available upon request |
+
+!!! tip "Optimize for Tape"
+    Bundle small files into large archives (10 GB+) before storing on tape for best performance.
 
 ### Checking Tape Status
 
@@ -182,12 +209,14 @@ chmod g+s directory/
 
 ### What's Backed Up
 
-| Storage | Backup Status |
-|---------|---------------|
-| HOME | Yes |
-| Project | Varies |
-| Scratch | No |
-| Tape | Inherent |
+| Storage | Backup | Snapshots |
+|---------|--------|-----------|
+| HOME | 2 copies | 8-day history |
+| Software Area | 2 copies | 8-day history |
+| Project Common | 2 copies | 15-day history |
+| Project Scratch | Single copy | None |
+| External Data | Configurable | None |
+| Tape | Multiple copies available | N/A |
 
 ### Requesting File Recovery
 
@@ -260,3 +289,4 @@ Contact your experiment coordinator or PIC support with:
 
 - [Data Transfer](data-transfer.md) - Moving data
 - [HTCondor](../distributed-computing/htcondor.md) - Job file transfer
+- [Data Management Policy](https://www.pic.es/policies/data-management-policy/) - Official PIC data policy
