@@ -1,0 +1,102 @@
+site_name: PIC Documentation
+site_description: Documentation for PIC (Port d'Informació Científica) computing infrastructure
+site_url: https://docs.pic.es
+
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.instant
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/gitlab
+
+repo_url: https://gitlab.pic.es
+repo_name: PIC GitLab
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - tags
+
+extra:
+  social:
+    - icon: fontawesome/brands/gitlab
+      link: https://gitlab.pic.es
+  generator: false
+
+copyright: Copyright &copy; 2024-2026 PIC - Port d'Informació Científica
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Introduction: getting-started/index.md
+    - Account Setup: getting-started/account-setup.md
+    - First Steps: getting-started/first-steps.md
+    - FAQ: getting-started/faq.md
+  - Services:
+    - User Interfaces:
+      - Overview: services/user-interfaces/index.md
+      - Login Machines: services/user-interfaces/login-machines.md
+      - JupyterHub: services/user-interfaces/jupyterhub.md
+    - Distributed Computing:
+      - Overview: services/distributed-computing/index.md
+      - HTCondor: services/distributed-computing/htcondor.md
+      - Dask: services/distributed-computing/dask.md
+      - Spark: services/distributed-computing/spark.md
+    - Storage:
+      - Overview: services/storage/index.md
+      - File Systems: services/storage/filesystems.md
+      - Data Transfer: services/storage/data-transfer.md
+    - Other Services:
+      - GitLab: services/other/gitlab.md
+      - CosmoHub: services/other/cosmohub.md
+  - Tutorials:
+    - Overview: tutorials/index.md
+    - Your First HTCondor Job: tutorials/first-htcondor-job.md
+    - Working with JupyterHub: tutorials/jupyterhub-basics.md
+    - Parallel Computing with Dask: tutorials/dask-tutorial.md
+    - Managing Data: tutorials/data-management.md
+  - Experiments:
+    - Overview: experiments/index.md
+    - Euclid: experiments/euclid.md
+    - ICFO: experiments/icfo.md
