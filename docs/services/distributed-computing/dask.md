@@ -1,287 +1,288 @@
 # Dask
 
-Dask is a parallel computing framework for scaling Python applications. It enables distributed calculations with NumPy arrays, Pandas DataFrames, and custom computations.
+Dask is a parallel computing framework for scaling Python applications. At PIC, Dask integrates with HTCondor to distribute work across the computing cluster.
 
-## Overview
+## Quick Start
 
-Dask provides:
+### Using JupyterHub Extension
 
-- **Familiar APIs** - Works with NumPy, Pandas, and Scikit-learn
-- **Parallel execution** - Scale to multiple cores or cluster nodes
-- **Lazy evaluation** - Build computation graphs before executing
-- **Dynamic scheduling** - Adapts to available resources
+The easiest way to start a Dask cluster:
 
-## Getting Started
+1. Open JupyterHub at [jupyter.pic.es](https://jupyter.pic.es)
+2. Click the **Dask** tab in the left sidebar
+3. Click **+ NEW** to create a cluster
+4. Use the shortcuts:
+    - **<>** - Insert client code into notebook
+    - **SCALE** - Adjust number of workers
+    - **SHUTDOWN** - Terminate cluster
 
-### Installation
-
-Dask is available in the shared JupyterHub environment and can be used in HTCondor jobs.
-
-### Basic Usage
-
-```python
-import dask.array as da
-import dask.dataframe as dd
-
-# Create a Dask array
-x = da.random.random((10000, 10000), chunks=(1000, 1000))
-result = x.mean().compute()
-
-# Read CSV files in parallel
-df = dd.read_csv('data/*.csv')
-result = df.groupby('column').mean().compute()
-```
-
-## Dask on JupyterHub
-
-### Using the Dask Extension
-
-JupyterHub includes a built-in Dask extension:
-
-1. Launch JupyterHub session
-2. Access Dask Dashboard through extension
-3. Create clusters directly in notebooks
-
-### Local Cluster
-
-For single-node parallel computing:
+### Using Python
 
 ```python
-from dask.distributed import Client, LocalCluster
+from pic_jupyterhub.dask_condor import SecureHTCondor
+from dask.distributed import Client
 
-# Create a local cluster
-cluster = LocalCluster(n_workers=4, threads_per_worker=2)
+# Create cluster
+cluster = SecureHTCondor()
+cluster.scale(2)  # Start 2 workers
+
+# Connect client
 client = Client(cluster)
 
-# Your code here
-result = some_dask_operation.compute()
+# Your Dask code here
+# ...
 
-# Cleanup
-client.close()
+# Clean up
 cluster.close()
 ```
 
-### Dashboard
+## Creating Clusters
 
-Access the Dask dashboard to monitor:
+### Default Environment (Recommended)
 
-- Task execution
+Use the `pic_jupyterhub` module for automatic security configuration:
+
+```python
+from pic_jupyterhub.dask_condor import SecureHTCondor
+from dask.distributed import Client
+
+cluster = SecureHTCondor()
+cluster.scale(4)
+client = Client(cluster)
+```
+
+### Custom Environment
+
+If you need a custom environment with specific packages:
+
+```python
+from dask_jobqueue import HTCondorCluster
+from dask.distributed import Client
+
+cluster = HTCondorCluster(
+    cores=1,
+    memory='2GB',
+    disk='10 GB',
+    job_extra_directives={'getenv': 'True'}
+)
+cluster.scale(2)
+client = Client(cluster)
+```
+
+Required packages in your environment: `dask-jobqueue`, `ipykernel`, `numpy`, `pandas`, `bokeh`
+
+### Connect to Existing Cluster
+
+```python
+from dask.distributed import Client
+
+client = Client("tls://192.168.100.5:42166")
+```
+
+## GPU Workers
+
+Request GPU resources by adding `+RequestGpus` to job directives:
+
+```python
+from dask_jobqueue import HTCondorCluster
+
+cluster = HTCondorCluster(
+    cores=1,
+    memory='2GB',
+    disk='10 GB',
+    job_extra_directives={
+        'getenv': 'True',
+        '+RequestGpus': 1
+    }
+)
+cluster.scale(2)
+```
+
+## Dashboard
+
+Monitor your Dask cluster through the dashboard:
+
+```
+https://jupyter.pic.es/user/{username}/proxy/{PORT}/status
+```
+
+Default port is 8787. The dashboard shows:
+- Task progress
 - Worker status
 - Memory usage
-- Task graphs
+- Task graph
 
-In JupyterHub, the dashboard is available through the Dask extension or at the dashboard URL.
+## Security
 
-## Dask Collections
+!!! danger "Important"
+    Always enable security when launching a Dask cluster. Without encryption, attackers could impersonate users and access sensitive data.
 
-### Dask Arrays
+### Automatic Security (Recommended)
 
-Scale NumPy operations:
+When using `SecureHTCondor` or the JupyterHub extension, security is configured automatically via environment variables:
+
+```
+DASK_DISTRIBUTED__COMM__REQUIRE_ENCRYPTION=true
+DASK_DISTRIBUTED__COMM__TLS__SCHEDULER__CERT=${HOME}/.config/dask/security/cert.pem
+DASK_DISTRIBUTED__COMM__TLS__CA_FILE=${HOME}/.config/dask/security/ca_file.pem
+DASK_DISTRIBUTED__COMM__TLS__CLIENT__KEY=${HOME}/.config/dask/security/key.pem
+```
+
+### Temporary Security
+
+For custom clusters, use temporary certificates:
+
+```python
+from distributed.security import Security
+from dask_jobqueue import HTCondorCluster
+
+temp_sec = Security.temporary()
+
+cluster = HTCondorCluster(
+    cores=1,
+    memory='2GB',
+    disk='10 GB',
+    job_extra_directives={'getenv': 'True'},
+    security=temp_sec
+)
+```
+
+### Using Existing Certificates
+
+```python
+from distributed.security import Security
+
+sec = Security(
+    require_encryption=True,
+    tls_ca_file=ca_file,
+    tls_client_cert=cert_file,
+    tls_client_key=key_file,
+    tls_worker_cert=cert_file,
+    tls_worker_key=key_file,
+    tls_scheduler_cert=cert_file,
+    tls_scheduler_key=key_file
+)
+```
+
+## Configuration
+
+Dask configuration files are located in `~/.config/dask/`:
+
+- `distributed.yaml` - Distributed settings
+- `jobqueue.yaml` - HTCondor job settings
+- `dask-labextension.yaml` - JupyterLab extension settings
+
+Access configuration programmatically:
+
+```python
+import dask
+
+# Get configuration
+dask.config.get('distributed.comm')
+
+# Set configuration
+dask.config.set({'distributed.worker.memory.target': 0.8})
+```
+
+## Examples
+
+### DataFrame Operations
+
+```python
+import dask.dataframe as dd
+import pandas as pd
+
+# Create Dask DataFrame
+df = pd.DataFrame({'x': range(1000), 'y': range(1000)})
+ddf = dd.from_pandas(df, npartitions=10)
+
+# Parallel operations
+result = ddf.groupby('x').sum().compute()
+```
+
+### Array Operations
+
+```python
+import dask.array as da
+import numpy as np
+
+# Create Dask array
+data = np.random.random((1000, 1000))
+a = da.from_array(data, chunks=(100, 100))
+
+# Parallel computation
+b = a.max(axis=1)[::-1] + 10
+result = b[:10].compute()
+```
+
+### Large-Scale Computation
 
 ```python
 import dask.array as da
 
-# Create from existing array
-x = da.from_array(numpy_array, chunks=(1000, 1000))
+# Large random matrix (would be 7GB as NumPy array)
+x = da.random.random((30_000, 30_000), chunks=(1000, 1000))
 
-# Create random array
-x = da.random.random((10000, 10000), chunks=(1000, 1000))
-
-# Perform operations
-y = x.T @ x
-z = da.linalg.svd(y)
-result = z[0].compute()
+# Distributed computation
+y = x + x.T
+result = y.sum().compute()
 ```
 
-### Dask DataFrames
+## Troubleshooting
 
-Scale Pandas operations:
+### Version Mismatches
 
-```python
-import dask.dataframe as dd
+Ensure major and minor versions match between your client environment and cluster workers.
 
-# Read multiple files
-df = dd.read_csv('data/*.csv')
-df = dd.read_parquet('data/')
+### Security Issues
 
-# Familiar Pandas operations
-result = df.groupby('category').agg({
-    'value': 'mean',
-    'count': 'sum'
-}).compute()
-```
+**SSL files don't exist:**
+Launch cluster via the JupyterHub extension or `pic_jupyterhub` module to auto-generate certificates.
 
-### Dask Bags
-
-For unstructured data:
-
-```python
-import dask.bag as db
-
-# Process text files
-bag = db.read_text('logs/*.txt')
-result = bag.map(parse_line).filter(lambda x: x['status'] == 'error').compute()
-```
-
-## Dask with HTCondor
-
-### Running Dask Jobs
-
-You can run Dask applications as HTCondor jobs:
-
-```
-# dask_job.sub
-executable = run_dask.sh
-output = dask.$(ClusterId).out
-error = dask.$(ClusterId).err
-log = dask.log
-
-request_cpus = 8
-request_memory = 16 GB
-
-queue
-```
-
-`run_dask.sh`:
+**Corrupted certificate files:**
 ```bash
-#!/bin/bash
-source ~/myenv/bin/activate
-python my_dask_script.py
+rm -rf ~/.config/dask/security/*
 ```
+Then restart your cluster to regenerate certificates.
 
-### Dask Script Example
+**Configuration mismatch:**
+Verify encryption settings are consistent between client and workers.
+
+### Stuck Tasks
+
+Retire problematic workers:
 
 ```python
-# my_dask_script.py
-from dask.distributed import Client, LocalCluster
-import dask.dataframe as dd
-
-if __name__ == '__main__':
-    # Use local cluster with available cores
-    cluster = LocalCluster()
-    client = Client(cluster)
-
-    # Process data
-    df = dd.read_parquet('/path/to/data/')
-    result = df.groupby('id').sum().compute()
-    result.to_csv('output.csv')
-
-    client.close()
-    cluster.close()
+client.retire_workers(names=['SecureHTCondor-1'], close_workers=True)
 ```
 
-## Best Practices
+### Debugging
 
-### Chunking
+Enable HTCondor log redirection in your Dask configuration:
 
-Choose appropriate chunk sizes:
-
-```python
-# Good: Chunks of 100-200 MB
-x = da.from_array(data, chunks=(10000, 10000))
-
-# Bad: Too small (overhead)
-x = da.from_array(data, chunks=(100, 100))
-
-# Bad: Too large (memory issues)
-x = da.from_array(data, chunks=(1000000, 1000000))
+```yaml
+# ~/.config/dask/jobqueue.yaml
+jobqueue:
+  htcondor:
+    log-directory: ~/dask-logs/
 ```
 
-### Memory Management
+For single-threaded debugging, use the synchronous scheduler:
 
 ```python
-# Persist intermediate results
-df = df.persist()
-
-# Check memory usage
-client.cluster.dashboard_link
-```
-
-### Avoid Common Pitfalls
-
-```python
-# Bad: Many small tasks
-for i in range(1000):
-    result = df.iloc[i].compute()
-
-# Good: Single operation
-results = df.head(1000).compute()
-
-# Bad: Calling compute repeatedly
-mean = df['col'].mean().compute()
-std = df['col'].std().compute()
-
-# Good: Single compute
-result = dask.compute(df['col'].mean(), df['col'].std())
-```
-
-## Example Workflows
-
-### Large CSV Processing
-
-```python
-import dask.dataframe as dd
-
-# Read all CSVs
-df = dd.read_csv('data/*.csv',
-                  dtype={'id': 'int64', 'value': 'float64'})
-
-# Process
-result = (df
-    .dropna()
-    .groupby('category')
-    .agg({'value': ['mean', 'std', 'count']})
-    .compute())
-
-result.to_csv('summary.csv')
-```
-
-### Image Processing
-
-```python
-import dask.array as da
-from dask_image.imread import imread
-
-# Load images
-images = imread('images/*.png')
-
-# Process in parallel
-processed = images.map_blocks(process_function)
-result = processed.compute()
-```
-
-### Machine Learning
-
-```python
-from dask_ml.preprocessing import StandardScaler
-from dask_ml.linear_model import LogisticRegression
-
-# Scale features
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
-
-# Train model
-model = LogisticRegression()
-model.fit(X_scaled, y)
+import dask
+with dask.config.set(scheduler='synchronous'):
+    result = my_computation.compute()
 ```
 
 ## Resources
 
-### PIC GitLab Repository
-
-Practical notebooks demonstrating Dask at PIC are available in the GitLab repository:
-
-```
-https://gitlab.pic.es/computing/dask
-```
-
-### Official Documentation
-
-- [Dask Documentation](https://docs.dask.org/)
-- [Dask Examples](https://examples.dask.org/)
+- [PIC Dask Examples](https://gitlab.pic.es/services/code-samples/-/tree/main/computing/dask) - Notebooks and code samples
+- [Dask Documentation](https://docs.dask.org/) - Official Dask docs
+- [Dask-Jobqueue](https://jobqueue.dask.org/) - HTCondor integration docs
 
 ## Related Documentation
 
+- [HTCondor](htcondor.md) - Batch job submission
 - [JupyterHub](../user-interfaces/jupyterhub.md) - Dask extension
-- [HTCondor](htcondor.md) - Running Dask batch jobs
 - [Spark](spark.md) - Alternative for big data
