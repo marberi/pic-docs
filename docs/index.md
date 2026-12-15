@@ -1,6 +1,6 @@
-# Welcome to PIC Documentation
+# Port d'Informació Científica
 
-**PIC (Port d'Informació Científica)** is a scientific computing infrastructure providing resources for data-intensive research. This documentation covers all aspects of using PIC's computing services.
+PIC is a scientific computing infrastructure providing resources for data-intensive research.
 
 ## Available Services
 
