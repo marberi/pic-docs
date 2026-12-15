@@ -20,6 +20,9 @@ Host pic
     ServerAliveCountMax 3
 ```
 
+### How much do PIC services cost?
+PIC assesses service costs annually. See the [pricing information](https://www.pic.es/costs/) for current rates and cost recovery details.
+
 ## HTCondor Jobs
 
 ### Why is my job stuck in idle state?
