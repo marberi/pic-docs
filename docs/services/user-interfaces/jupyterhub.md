@@ -72,62 +72,14 @@ To properly end your session and free resources:
 - **XPython 3.9** - Enhanced kernel with integrated debugging
 - **Custom kernels** - Your own environments
 
-## Python Virtual Environments
+## Python Environments
 
-### Prebuilt Environment
-
-A shared environment with common packages is available:
-
-```
-/data/jupyter/software/envs/master
-```
-
-Includes: NumPy, Pandas, Matplotlib, Scikit-learn, Dask, and more.
-
-### Creating Custom Environments
-
-#### Option 1: Using venv (Recommended)
+See [Python Environments](../software/python-environments.md) for creating and managing virtual environments. To use a custom environment in JupyterHub, register it as a kernel:
 
 ```bash
-# Create environment
-python -m venv ~/myenv
-
-# Activate
 source ~/myenv/bin/activate
-
-# Install packages
-pip install numpy pandas matplotlib
-
-# Register as Jupyter kernel
 pip install ipykernel
 python -m ipykernel install --user --name=myenv --display-name="My Environment"
-```
-
-#### Option 2: Using Conda/Mamba
-
-First, initialize conda:
-```bash
-eval "$(/data/astro/software/miniforge3/bin/conda shell.bash hook)"
-```
-
-Then create an environment:
-```bash
-conda create -n myenv python=3.10 numpy pandas
-conda activate myenv
-
-# Register as Jupyter kernel
-pip install ipykernel
-python -m ipykernel install --user --name=myenv
-```
-
-!!! warning "Performance Tip"
-    Store environments on SSD storage for best performance. Network storage ("hard drive" locations) can cause significant slowdowns.
-
-### Shared Environments
-
-For team collaboration, store environments in project-specific paths:
-```bash
-python -m venv /data/[project]/common/shared_env
 ```
 
 ## JupyterLab Extensions

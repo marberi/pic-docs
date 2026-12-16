@@ -87,6 +87,7 @@ nav:
     - Dask: services/distributed-computing/dask.md
     - Spark: services/distributed-computing/spark.md
     - Login Machines: services/user-interfaces/login-machines.md
+    - Python Environments: services/software/python-environments.md
   - Storage:
     - services/storage/index.md
     - File Systems: services/storage/filesystems.md

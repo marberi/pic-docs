@@ -70,6 +70,9 @@ condor_q
 condor_rm jobid
 ```
 
+!!! tip "Using Python in Jobs"
+    For Python jobs, activate your virtual environment in the job script. See [Python Environments](../software/python-environments.md) for setup instructions.
+
 ## Resource Requests
 
 ### Default Allocation
