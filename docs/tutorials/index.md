@@ -2,7 +2,10 @@
 
 Hands-on tutorials to help you get the most out of PIC computing resources.
 
-![Happy llama](../assets/llama.jpg){ style="max-height: 200px; float: right; margin-left: 20px; border-radius: 8px;" }
+<div style="text-align: center; margin: 20px 0;">
+  <img src="../assets/llama.jpg" alt="Dolly the Llama" style="max-height: 220px; border-radius: 12px;">
+  <p style="margin-top: 10px; font-style: italic; color: #666;">Meet <strong>Dolly the Llama</strong> — your friendly guide through these tutorials!</p>
+</div>
 
 ## Available Tutorials
 
