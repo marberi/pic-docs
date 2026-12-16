@@ -2,6 +2,8 @@
 
 Hands-on tutorials to help you get the most out of PIC computing resources.
 
+![Happy llama](../assets/llama.jpg){ style="max-height: 200px; float: right; margin-left: 20px; border-radius: 8px;" }
+
 ## Available Tutorials
 
 | Tutorial | Description |
