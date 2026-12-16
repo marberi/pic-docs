@@ -2,10 +2,10 @@
 
 Hands-on tutorials to help you get the most out of PIC computing resources.
 
-<div style="text-align: center; margin: 20px 0;">
+<figure style="text-align: center; margin: 20px 0;">
   <img src="../assets/llama.jpg" alt="Dolly the Llama" style="max-height: 220px; border-radius: 12px;">
-  <p style="margin-top: 10px; font-style: italic; color: #666;">Meet <strong>Dolly the Llama</strong> — your friendly guide through these tutorials!</p>
-</div>
+  <figcaption style="margin-top: 10px; font-style: italic; color: #666;">Meet <strong>Dolly the Llama</strong> — your friendly guide through these tutorials!</figcaption>
+</figure>
 
 ## Available Tutorials
 

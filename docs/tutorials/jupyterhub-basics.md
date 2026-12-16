@@ -1,9 +1,8 @@
 # Tutorial: Working with JupyterHub
 
-<div style="float: right; margin-left: 20px; max-width: 150px; text-align: center;">
-  <img src="../assets/llama-happy.jpg" alt="Dolly" style="border-radius: 10px; max-width: 100%;">
-  <p style="font-size: 0.85em; color: #666; margin-top: 5px;"><em>"Notebooks are my favourite!"</em> — Dolly</p>
-</div>
+![Dolly](../assets/llama-happy.jpg){ align=right style="max-width: 150px; border-radius: 10px;" }
+
+*"Notebooks are my favourite!"* — Dolly
 
 Learn to effectively use JupyterHub for interactive computing at PIC.
 

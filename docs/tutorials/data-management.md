@@ -1,9 +1,8 @@
 # Tutorial: Managing Data at PIC
 
-<div style="float: right; margin-left: 20px; max-width: 150px; text-align: center;">
-  <img src="../assets/llama-thinking.jpg" alt="Dolly" style="border-radius: 10px; max-width: 100%;">
-  <p style="font-size: 0.85em; color: #666; margin-top: 5px;"><em>"Let's keep your data safe and tidy!"</em> — Dolly</p>
-</div>
+![Dolly](../assets/llama-thinking.jpg){ align=right style="max-width: 150px; border-radius: 10px;" }
+
+*"Let's keep your data safe and tidy!"* — Dolly
 
 Learn best practices for storing, organizing, and transferring data at PIC.
 

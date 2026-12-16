@@ -1,9 +1,8 @@
 # Tutorial: Your First HTCondor Job
 
-<div style="float: right; margin-left: 20px; max-width: 150px; text-align: center;">
-  <img src="../assets/llama-standing.jpg" alt="Dolly" style="border-radius: 10px; max-width: 100%;">
-  <p style="font-size: 0.85em; color: #666; margin-top: 5px;"><em>"Ready to run your first job? Let's go!"</em> — Dolly</p>
-</div>
+![Dolly](../assets/llama-standing.jpg){ align=right style="max-width: 150px; border-radius: 10px;" }
+
+*"Ready to run your first job? Let's go!"* — Dolly
 
 Learn to submit and manage batch jobs on PIC's HTCondor cluster.
 
