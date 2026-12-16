@@ -1,5 +1,7 @@
 # HTCondor
 
+<img src="../../assets/htcondor-logo.png" alt="HTCondor" style="height: 50px; margin-bottom: 15px;">
+
 HTCondor is PIC's production batch system for job scheduling. It uses ClassAds technology to match workload requests with available resources.
 
 ## Overview

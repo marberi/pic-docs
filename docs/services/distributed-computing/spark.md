@@ -1,5 +1,7 @@
 # Apache Spark
 
+<img src="../../assets/spark-logo.svg" alt="Apache Spark" style="height: 50px; margin-bottom: 15px;">
+
 Apache Spark is a unified analytics engine for large-scale data processing. At PIC, Spark can be used through JupyterHub or HTCondor.
 
 ## Overview
