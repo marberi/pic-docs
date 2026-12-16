@@ -20,23 +20,7 @@ python your_script.py
 
 ## Creating Custom Environments
 
-### Option 1: Using venv
-
-```bash
-# Create environment
-python -m venv ~/myenv
-
-# Activate
-source ~/myenv/bin/activate
-
-# Install packages
-pip install numpy pandas matplotlib
-
-# Deactivate when done
-deactivate
-```
-
-### Option 2: Using Micromamba (Recommended)
+### Using Micromamba (Recommended)
 
 Micromamba is pre-installed and provides fast environment management with access to conda-forge packages.
 
@@ -57,6 +41,24 @@ micromamba deactivate
 !!! tip "Why Micromamba?"
     Micromamba is significantly faster than conda for solving dependencies and installing packages. It uses the same package repositories (conda-forge) but with better performance.
 
+### Using venv
+
+For simple pip-only environments:
+
+```bash
+# Create environment
+python -m venv ~/myenv
+
+# Activate
+source ~/myenv/bin/activate
+
+# Install packages
+pip install numpy pandas matplotlib
+
+# Deactivate when done
+deactivate
+```
+
 ## Using Environments in Different Contexts
 
 ### In JupyterHub
@@ -64,14 +66,14 @@ micromamba deactivate
 Register your environment as a Jupyter kernel:
 
 ```bash
-# For venv
-source ~/myenv/bin/activate
-pip install ipykernel
-python -m ipykernel install --user --name=myenv --display-name="My Environment"
-
 # For micromamba
 micromamba activate myenv
 micromamba install ipykernel
+python -m ipykernel install --user --name=myenv --display-name="My Environment"
+
+# For venv
+source ~/myenv/bin/activate
+pip install ipykernel
 python -m ipykernel install --user --name=myenv --display-name="My Environment"
 ```
 
@@ -83,13 +85,13 @@ Activate the environment in your job script:
 
 ```bash
 #!/bin/bash
-# For venv
-source ~/myenv/bin/activate
-python my_analysis.py
-
 # For micromamba
 eval "$(micromamba shell hook --shell bash)"
 micromamba activate myenv
+python my_analysis.py
+
+# For venv
+source ~/myenv/bin/activate
 python my_analysis.py
 ```
 
@@ -103,12 +105,12 @@ transfer_input_files = my_analysis.py
 
 Simply activate and use:
 ```bash
-# For venv
-source ~/myenv/bin/activate
-python my_script.py
-
 # For micromamba
 micromamba activate myenv
+python my_script.py
+
+# For venv
+source ~/myenv/bin/activate
 python my_script.py
 ```
 
