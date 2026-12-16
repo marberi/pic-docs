@@ -2,7 +2,7 @@ PIC (Port d'Informació Científica) is a research computing facility in Barcelo
 
 **Infrastructure**: ~10,000 computing slots | 15 PB disk storage | 41 PB tape archive
 
-![PIC Data Center](assets/datacenter.jpg)
+![PIC Data Center](assets/datacenter.jpg){ style="max-height: 250px; width: 100%; object-fit: cover; border-radius: 8px;" }
 
 ## Connect
 
