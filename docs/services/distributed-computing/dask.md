@@ -1,6 +1,6 @@
 # Dask
 
-<img src="../../assets/dask-logo.svg" alt="Dask" style="height: 50px; margin-bottom: 15px;">
+![Dask](../../assets/dask-logo.svg){ style="height: 50px" }
 
 Dask is a parallel computing framework for scaling Python applications. At PIC, Dask integrates with HTCondor to distribute work across the computing cluster.
 
