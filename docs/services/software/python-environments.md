@@ -20,7 +20,7 @@ python your_script.py
 
 ## Creating Custom Environments
 
-### Option 1: Using venv (Recommended)
+### Option 1: Using venv
 
 ```bash
 # Create environment
@@ -36,18 +36,26 @@ pip install numpy pandas matplotlib
 deactivate
 ```
 
-### Option 2: Using Conda/Mamba
+### Option 2: Using Micromamba (Recommended)
 
-First, initialize conda:
+Micromamba is pre-installed and provides fast environment management with access to conda-forge packages.
+
 ```bash
-eval "$(/data/astro/software/miniforge3/bin/conda shell.bash hook)"
+# Create environment
+micromamba create -n myenv python=3.11 numpy pandas
+
+# Activate
+micromamba activate myenv
+
+# Install additional packages
+micromamba install scikit-learn matplotlib
+
+# Deactivate when done
+micromamba deactivate
 ```
 
-Then create an environment:
-```bash
-conda create -n myenv python=3.10 numpy pandas
-conda activate myenv
-```
+!!! tip "Why Micromamba?"
+    Micromamba is significantly faster than conda for solving dependencies and installing packages. It uses the same package repositories (conda-forge) but with better performance.
 
 ## Using Environments in Different Contexts
 
@@ -56,8 +64,14 @@ conda activate myenv
 Register your environment as a Jupyter kernel:
 
 ```bash
+# For venv
 source ~/myenv/bin/activate
 pip install ipykernel
+python -m ipykernel install --user --name=myenv --display-name="My Environment"
+
+# For micromamba
+micromamba activate myenv
+micromamba install ipykernel
 python -m ipykernel install --user --name=myenv --display-name="My Environment"
 ```
 
@@ -69,11 +83,17 @@ Activate the environment in your job script:
 
 ```bash
 #!/bin/bash
+# For venv
 source ~/myenv/bin/activate
+python my_analysis.py
+
+# For micromamba
+eval "$(micromamba shell hook --shell bash)"
+micromamba activate myenv
 python my_analysis.py
 ```
 
-Or in your submit file, include the environment:
+In your submit file:
 ```
 executable = run.sh
 transfer_input_files = my_analysis.py
@@ -83,7 +103,12 @@ transfer_input_files = my_analysis.py
 
 Simply activate and use:
 ```bash
+# For venv
 source ~/myenv/bin/activate
+python my_script.py
+
+# For micromamba
+micromamba activate myenv
 python my_script.py
 ```
 
@@ -102,11 +127,11 @@ source /data/[project]/common/shared_env/bin/activate
 ## Performance Tips
 
 !!! warning "Storage Location Matters"
-    Store environments on SSD storage for best performance. Network storage can cause significant slowdowns, especially for conda environments.
+    Store environments on SSD storage for best performance. Network storage can cause significant slowdowns.
 
-For conda environments, use project scratch:
+For micromamba environments, use project scratch:
 ```bash
-export CONDA_ENVS_PATH=/data/[project]/scratch/$USER/conda/envs
+export MAMBA_ROOT_PREFIX=/data/[project]/scratch/$USER/micromamba
 ```
 
 ## Managing Environments
@@ -114,22 +139,31 @@ export CONDA_ENVS_PATH=/data/[project]/scratch/$USER/conda/envs
 ### List installed packages
 ```bash
 pip list
-# or
-conda list
+# or for micromamba
+micromamba list
 ```
 
 ### Export environment
 ```bash
+# venv
 pip freeze > requirements.txt
-# or
-conda env export > environment.yml
+
+# micromamba
+micromamba env export -n myenv > environment.yml
 ```
 
 ### Recreate from export
 ```bash
+# venv
 pip install -r requirements.txt
-# or
-conda env create -f environment.yml
+
+# micromamba
+micromamba env create -f environment.yml
+```
+
+### List environments
+```bash
+micromamba env list
 ```
 
 ### Remove environment
@@ -137,8 +171,8 @@ conda env create -f environment.yml
 # venv
 rm -rf ~/myenv
 
-# conda
-conda env remove -n myenv
+# micromamba
+micromamba env remove -n myenv
 ```
 
 ## Troubleshooting
@@ -150,12 +184,11 @@ Ensure the environment is activated:
 which python  # Should show your environment path
 ```
 
-### Slow conda operations
+### Slow environment operations
 
 Move environments to faster storage:
 ```bash
-export CONDA_ENVS_PATH=/data/[project]/scratch/$USER/conda/envs
-export CONDA_PKGS_DIRS=/data/[project]/scratch/$USER/conda/pkgs
+export MAMBA_ROOT_PREFIX=/data/[project]/scratch/$USER/micromamba
 ```
 
 ### Kernel not showing in JupyterHub
