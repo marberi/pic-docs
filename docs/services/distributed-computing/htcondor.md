@@ -17,10 +17,10 @@ flowchart LR
     C -->|match| D[Worker Nodes]
     D -->|results| A
 
-    style A fill:#1e73be,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#4CAF50,color:#fff
-    style D fill:#FF9800,color:#fff
+    style A fill:#e3f2fd,stroke:#1976D2,color:#1565C0
+    style B fill:#e8f5e9,stroke:#388E3C,color:#2E7D32
+    style C fill:#fff3e0,stroke:#F57C00,color:#E65100
+    style D fill:#fce4ec,stroke:#C2185B,color:#AD1457
 ```
 
 1. Users submit jobs from User Interfaces

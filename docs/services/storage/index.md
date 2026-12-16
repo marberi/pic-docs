@@ -29,11 +29,11 @@ flowchart TB
     WN --> DCACHE
     DCACHE <--> TAPE
 
-    style HOME fill:#4CAF50,color:#fff
-    style COMMON fill:#2196F3,color:#fff
-    style SCRATCH fill:#FF9800,color:#fff
-    style DCACHE fill:#9C27B0,color:#fff
-    style TAPE fill:#607D8B,color:#fff
+    style HOME fill:#e8f5e9,stroke:#388E3C,color:#2E7D32
+    style COMMON fill:#e3f2fd,stroke:#1976D2,color:#1565C0
+    style SCRATCH fill:#fff3e0,stroke:#F57C00,color:#E65100
+    style DCACHE fill:#f3e5f5,stroke:#7B1FA2,color:#6A1B9A
+    style TAPE fill:#eceff1,stroke:#546E7A,color:#37474F
 ```
 
 ## Storage Systems Overview
